@@ -13,17 +13,25 @@ help:
 	@echo "  make docker-logs - View Docker logs"
 	@echo "  make push-ecr    - Build and push Docker image to AWS ECR"
 
-# Build the project
+# Build the project (skip tests by default to speed local iteration)
 build:
-	./gradlew build
+	./gradlew build -x test
 
 # Run tests
 test:
 	./gradlew test
 
 # Clean build artifacts
+ifeq ($(OS),Windows_NT)
+RM_CLEAN_CMD = powershell -NoProfile -Command "Get-ChildItem -Recurse -Directory -Force -Filter build | ForEach-Object { Remove-Item -Recurse -Force $_.FullName -ErrorAction SilentlyContinue }; Get-ChildItem -Recurse -Directory -Force -Filter .gradle | ForEach-Object { Remove-Item -Recurse -Force $_.FullName -ErrorAction SilentlyContinue }"
+else
+RM_CLEAN_CMD = find . -type d \( -name build -o -name .gradle \) -prune -not -path './.git/*' -exec rm -rf {} + || true
+endif
+
 clean:
-	./gradlew clean
+	-./gradlew clean || true
+	@echo "Removing leftover build and .gradle directories (if any)..."
+	@$(RM_CLEAN_CMD)
 
 # Run the application
 run:

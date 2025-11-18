@@ -10,7 +10,7 @@ if [ -f "$CREDENTIALS_FILE" ]; then
     set +o allexport
 else
     echo "Erro: arquivo $CREDENTIALS_FILE não encontrado."
-    exit 1
+    exit 1  
 fi
 
 for cmd in aws docker; do

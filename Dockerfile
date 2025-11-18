@@ -37,6 +37,6 @@ FROM public.ecr.aws/lambda/java:17 AS production
 # Copia o JAR para o diretório lib do Lambda (será incluído automaticamente no classpath)
 COPY --from=builder /app/build/libs/demo-0.0.1-SNAPSHOT-all.jar ${LAMBDA_TASK_ROOT}/lib/
 
-# Define handler (Lambda runtime procurará na pasta lib/)
-CMD ["com.construcaosoftware.demo.lambda.SimpleHealthHandler"]
+# Define handler Spring Boot (RequestStreamHandler que inicializa Spring e proxia requisições)
+CMD ["com.construcaosoftware.demo.config.StreamLambdaHandler"]
 

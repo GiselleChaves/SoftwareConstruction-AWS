@@ -2,8 +2,9 @@ package com.construcaosoftware.demo.service;
 
 import com.construcaosoftware.demo.dtos.UserDto;
 import com.construcaosoftware.demo.entity.UserEntity;
+import com.construcaosoftware.demo.mappers.UserMapper;
 import com.construcaosoftware.demo.repository.UserRepository;
-import com.construcaosoftware.demo.config.UserMapper;
+
 import lombok.AllArgsConstructor;
 
 import org.springframework.dao.DataIntegrityViolationException;

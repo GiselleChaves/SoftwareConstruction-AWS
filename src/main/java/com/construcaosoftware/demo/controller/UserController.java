@@ -1,9 +1,11 @@
 package com.construcaosoftware.demo.controller;
 
-import com.construcaosoftware.demo.config.UserMapper;
 import com.construcaosoftware.demo.dtos.UserDto;
+import com.construcaosoftware.demo.mappers.UserMapper;
 import com.construcaosoftware.demo.service.UserService;
 import lombok.AllArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,7 +15,9 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/users")
 public class UserController {
 
+    @Autowired
     private final UserService userService;
+    @Autowired
     private final UserMapper userMapper;
 
     @PostMapping("/createUser")

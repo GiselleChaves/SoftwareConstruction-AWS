@@ -1,4 +1,4 @@
-package com.construcaosoftware.demo.config;
+package com.construcaosoftware.demo.mappers;
 
 import com.construcaosoftware.demo.dtos.UserDto;
 import com.construcaosoftware.demo.entity.UserEntity;
